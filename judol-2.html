@@ -8,15 +8,12 @@
         body {
             font-family: Arial, sans-serif;
             text-align: center;
-            background-color: #000000;
+            background-color: #f4f4f9;
             margin: 0;
             padding: 0;
         }
         h1 {
-            color: #ffffff;
-        }
-        h4 {
-            color: #ffffff;
+            color: #333;
         }
         #slot-machine {
             display: flex;
@@ -31,7 +28,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #b66d6d;
+            background-color: #fff;
             border: 2px solid #ddd;
             border-radius: 5px;
         }
@@ -85,63 +82,20 @@
             padding: 10px;
             font-size: 16px;
         }
-        #message {
-            color: white;
-        }
-        .btn-lanjut {
-            padding: 10px;
-            background-color: #c21616;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .btn-lanjut:hover {
-            background-color: #6f0e0e;
-        }
-        .btn-lanjutin {
-            padding: 10px;
-            background-color: #17e056;
-            color: rgb(0, 0, 0);
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .btn-lanjutin:hover {
-            background-color: #12892a;
-            color: white;
-        }
-        .btn-lanjutan {
-            padding: 10px;
-            background-color: #3e44ff;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-
-        .btn-lanjutan:hover {
-            background-color: #0e21ad;
-        }
     </style>
 </head>
 <body>
     <h1>Simulasi Mesin Judi Putar</h1>
-    <h4 id="saldo">Saldo: 100</h4>
+    <p id="saldo">Saldo: 100</p>
     <div id="slot-machine">
         <div class="reel" id="reel-1">🍒</div>
         <div class="reel" id="reel-2">🍋</div>
         <div class="reel" id="reel-3">⭐</div>
     </div>
     <div id="controls">
-        <button class="btn-lanjutin" id="spin-button">Putar</button>
-        <button class="btn-lanjutan" id="add-balance-button">Tambah Saldo</button><br><br>
-        <button class="btn-lanjut" onclick="kartu()"><strong>Logout</strong></button>
+        <button id="spin-button">Putar</button>
+        <button id="exit-button">Keluar</button>
+        <button id="add-balance-button">Tambah Saldo</button>
     </div>
     <p id="message"></p>
 
@@ -159,7 +113,7 @@
     <script>
         const symbols = ["🍒", "🔔", "🍋", "⭐", "💎"];
         let saldo = 100;
-        const biayaSpin = 20;
+        const biayaSpin = 10;
 
         const reel1 = document.getElementById("reel-1");
         const reel2 = document.getElementById("reel-2");
@@ -167,6 +121,7 @@
         const saldoElement = document.getElementById("saldo");
         const messageElement = document.getElementById("message");
         const spinButton = document.getElementById("spin-button");
+        const exitButton = document.getElementById("exit-button");
         const addBalanceButton = document.getElementById("add-balance-button");
         const formContainer = document.getElementById("form-container");
         const balanceForm = document.getElementById("balance-form");
@@ -260,10 +215,12 @@
             });
         });
 
+        exitButton.addEventListener("click", () => {
+            updateUI(["", "", ""], "Terima kasih sudah bermain! Sampai jumpa lagi!");
+            spinButton.disabled = true;
+        });
+
         updateUI(["", "", ""], "");
-        function kartu() {
-            window.location.href = 'Login judol.html'; // Mengarahkan kembali ke halaman login
-        }
     </script>
 </body>
 </html>
